@@ -1,8 +1,8 @@
-# NodeDa Server 1.3.3
+# NodeDa Server 1.4
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.3.3.20261223.160548/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.3.3.20261223.160548/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.3.3.20261223.160548)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.4.20261223.162406)
 
 ## Before you start
 
@@ -12,7 +12,7 @@ Install NodeDa Server **on a running Ubuntu server** to manage storage, shared f
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.3.3.20261223.160548`.
+Choose **one** download method. Both use the same signed build, `1.4.20261223.162406`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -26,7 +26,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.3.3.20261223.160548 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -36,7 +36,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.3.3.20261223.160548/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.3.3.20261223.160548/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
@@ -65,6 +65,16 @@ If verification fails, stop and download both files again from the same release.
 3. Review the prompt and type `y` to install. Wait until the installer prints the portal URL and SHA-256 certificate fingerprint.
 4. Open the printed address, such as `https://server-ip:8443`, from the same LAN. The server generates a local certificate. Compare the browser's certificate fingerprint with the installer output before trusting it. If they differ, stop.
 5. Sign in with your Ubuntu username and password. Open **Settings → About NodeDa Server** to confirm the installed build. Configure drives and shares under **Settings → Storage**.
+
+## About and licensing
+
+Settings opens **About NodeDa Server**. Choose **Software** to search installed component versions, including Python and WireGuard tools. Choose **Licensing** to read available third-party notices. Some packages supply only a license identifier.
+
+## WireGuard
+
+Administrators can open **VPN → WireGuard** to create or edit numbered interfaces such as `wg0`, adjust tunnel addresses, ports, DNS, routing and startup, and manage peers. Changes require the administrator's Ubuntu password. Use a local connection and keep a second way to reach the server. Applying settings can interrupt tunnels. Choose **Keep settings** within 150 seconds or NodeDa will attempt to restore the previous configuration.
+
+The editor manages server settings. Update affected device profiles, firewall rules and port forwarding separately. Existing server-side startup and shutdown scripts are preserved and can only be edited directly on the server. Set up the optional WireGuard endpoint during installation if you want automatic enrollment profiles.
 
 ## Personal accessibility settings
 
