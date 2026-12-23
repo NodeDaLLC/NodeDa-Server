@@ -1,8 +1,8 @@
-# NodeDa Server 1.4
+# NodeDa Server 1.4.1
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.4.20261223.162406)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.4.1.20261223.163853)
 
 ## Before you start
 
@@ -12,7 +12,7 @@ Install NodeDa Server **on a running Ubuntu server** to manage storage, shared f
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.4.20261223.162406`.
+Choose **one** download method. Both use the same signed build, `1.4.1.20261223.163853`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -26,7 +26,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -36,7 +36,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.20261223.162406/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
@@ -65,6 +65,20 @@ If verification fails, stop and download both files again from the same release.
 3. Review the prompt and type `y` to install. Wait until the installer prints the portal URL and SHA-256 certificate fingerprint.
 4. Open the printed address, such as `https://server-ip:8443`, from the same LAN. The server generates a local certificate. Compare the browser's certificate fingerprint with the installer output before trusting it. If they differ, stop.
 5. Sign in with your Ubuntu username and password. Open **Settings → About NodeDa Server** to confirm the installed build. Configure drives and shares under **Settings → Storage**.
+
+## Hostnames and dynamic DNS
+
+Open **Settings → Hostnames & DNS** as an administrator. You can rename Ubuntu and add multiple custom DNS names. Keep the LAN IP available when renaming. Each change requires your Ubuntu password.
+
+1. Choose **Add hostname** and enter the full name you control. Select **Cloudflare**, **DuckDNS** or **Other DNS provider**.
+2. For Cloudflare, enter the zone and a separate API token for that connection. Limit its permissions to Zone Read and DNS Edit for the selected zone. You can also use a Global API key with the account email. Credentials stay in root-only storage on your server. Only use a trusted connection for setup.
+3. Add the exact TXT record shown by the portal. Cloudflare users can choose **Create TXT in Cloudflare**. Other providers can publish the record from their DNS dashboard.
+4. Choose **Verify now** after the record propagates. Keep the TXT record in place. Only verified custom names can access the portal. NodeDa rechecks public DNS every 15 minutes. A missing proof disables the name. During lookup failures a previous verification expires within 24 hours.
+5. Optional dynamic DNS uses ipify to check the public IPv4 address and updates a DNS-only A record through Cloudflare or DuckDNS. Updating an existing Cloudflare record requires explicit opt-in. For other providers, configure A, AAAA or CNAME records in their dashboard.
+
+Existing installations with a supported Cloudflare DDNS timer retain that timer and token. NodeDa verifies the existing name against its authenticated zone and public A record. Additional names require TXT verification. The installed credential is available only for its existing zone.
+
+DNS records are public. Keep private server addresses in local DNS and use a VPN for remote access. DNS setup does not open ports or create a tunnel. If the local certificate changes, compare its fingerprint using a trusted connection. Disconnecting removes the local connection and credential. Remove any unwanted provider records separately.
 
 ## About and licensing
 
