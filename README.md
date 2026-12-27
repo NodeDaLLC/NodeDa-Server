@@ -1,16 +1,24 @@
-# NodeDa Server 1.7.6
+# NodeDa Server 1.7.7
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.6.20261227.132724)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.7.20261227.140449/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.7.20261227.140449/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.7.20261227.140449)
 
-## Internet access for apps and Nextcloud
+## Internet access for the dashboard, apps and Nextcloud
 
 Internet access starts off. In **Settings → Hostnames & DNS**, add and verify one domain with a public IPv4 A record. Enable dynamic DNS on that name to follow address changes. Leave the existing DDNS timer in charge if one is already configured.
 
+**Choose what your main domain opens.** On a verified domain, pick **Dashboard** (the default choice), an installed app or Nextcloud under **When someone opens this domain, show**. Then choose **Turn on internet access**. New and existing domains stay private until you do this. Opening the dashboard lets anyone on the internet reach its sign-in page, so give every Ubuntu account a strong, unique password. Terminal and Remote Desktop stay on your home network and VPN. If an app is removed or reinstalled, its address turns off instead of switching to the dashboard.
+
+**Connect your VPN with the same domain.** The page shows the VPN address, such as `example.org:51820`, for each WireGuard server. It works whatever the domain shows on the web. Under **Router port forwarding**, choose whether NodeDa forwards that UDP port or you add the rule yourself. Existing VPN device profiles are not changed.
+
+**Open your domain only on the VPN.** Choose **Turn on VPN access** on a domain or app address. VPN devices can then open it while internet access stays off. This needs a WireGuard VPN on this server and a Cloudflare or DuckDNS connection, which NodeDa uses to get a trusted certificate through a temporary DNS record. It works on devices that send all their traffic through the VPN. The VPN profiles made by this installer only reach the server itself, so they can’t use it. Those devices can still open the portal’s local address.
+
+To put more apps on the internet, give each one its own address:
+
 1. Install an app or enable Nextcloud. Under **App addresses**, choose the app and a unique public name such as `files.example.org`. It points to your verified domain.
 2. Add the displayed ownership TXT and a DNS-only CNAME pointing directly to that domain. You can use another domain. At the zone root use a provider with flattening or ALIAS support. A matching IPv4 answer alone cannot prove that a flattened record will follow future changes. Keep both records. For same-zone Cloudflare names you can create them from the portal.
-3. Under **Port forwarding**, choose how each app reaches your router. **Set up my router automatically** uses UPnP to forward WAN TCP 443 to this server’s LAN TCP 10443, renews that rule every 15 minutes and removes it when the last app using it is turned off. It never replaces another device’s rule. Choose **I’ll set up my router myself** to add the displayed rule by hand. All apps share this one rule. The gateway sends each address to the right app port. If Ubuntu’s firewall is active, turning on an app also allows TCP 10443. Keep management and application ports private. You need a reachable public IPv4 address without carrier-grade NAT or competing HTTPS forwarding. Disable DNS proxying and remove conflicting AAAA records.
+3. Under **Port forwarding**, choose how each app reaches your router. **Set up my router automatically** uses UPnP to forward WAN TCP 443 to this server’s LAN TCP 10443, renews that rule every 15 minutes and removes it when the last app using it is turned off. It never replaces another device’s rule. Choose **I’ll set up my router myself** to add the rule by hand. **Router port forwarding** lists every rule you need, with steps. All web addresses share one rule. The gateway sends each address to the right app port. If Ubuntu’s firewall is active, turning on an app also allows TCP 10443. Keep the portal’s local port (8443) and the apps’ own ports closed on your router. You need a reachable public IPv4 address without carrier-grade NAT or competing HTTPS forwarding. Disable DNS proxying and remove conflicting AAAA records.
 4. Choose **Check DNS**, then **Turn on internet access**. The server downloads Caddy on first use and requests HTTPS certificates automatically. Test the public name from another network after issuance. The gateway status alone cannot confirm outside reachability.
 
 Internet app visits require Ubuntu credentials even for LAN guest tools. Administrator-only apps retain that restriction. Nextcloud keeps its Ubuntu sign-in. Use **Turn off internet access** to stop serving an address. Choose **Remove** and delete the provider records when retiring it. DNS checks run about every 15 minutes. After a service restart, use **Check DNS** to refresh its connection immediately.
@@ -44,7 +52,7 @@ Open **App Library → Catalog** in the administrator launcher. Filter by catego
 
 **Settings → App URLs** lets administrators customize the path and Ubuntu sign-in requirement for each installed app. Paths are unique across the server. Use the displayed link on your trusted network. Signing in through the portal opens a protected app without an additional gateway password. Some third-party apps also have their own accounts.
 
-**Access changes in 1.7.2** apply to existing installations. Standalone browser utilities now open to anyone on the trusted network by default. Enable **Require Ubuntu sign-in** to restrict a utility to signed-in users. Uptime Kuma, Actual Budget, PairDrop, Dashy and Feishin require an administrator session. Existing app gateway passwords are retired. Keep the portal and app ports off the public internet.
+**Access changes in 1.7.2** apply to existing installations. Standalone browser utilities now open to anyone on the trusted network by default. Enable **Require Ubuntu sign-in** to restrict a utility to signed-in users. Uptime Kuma, Actual Budget, PairDrop, Dashy and Feishin require an administrator session. Existing app gateway passwords are retired. Never forward the portal’s or apps’ local ports. Use **Hostnames & DNS** for internet access.
 
 Tap OpenSpeedTest in Apps or App Library to open it directly in the current tab. OpenSpeedTest runs at `/openspeedtest` on the portal connection, with no extra LAN port. Other app paths redirect to the same hostname on their dedicated HTTPS ports for isolation. Check their certificate fingerprints in App URLs. Use a hostname that reaches the server directly. App settings persist across reinstallations. Restarting a service closes live connections.
 
@@ -56,11 +64,11 @@ Podman downloads publisher images from Docker Hub or GitHub Container Registry o
 
 - Start with **Ubuntu 24.04 or newer** already installed and running with systemd. Both LTS and interim releases are eligible. Use a maintained release with working Ubuntu package sources, including Universe. NodeDa installs alongside Ubuntu. It does not install Ubuntu or format your disks during setup.
 - Use a local Ubuntu account in the `sudo` group. You'll need its password for web sign-in, even if you use an SSH key. If your account has no password, set one on Ubuntu with `sudo passwd "$USER"`.
-- Use a stable private IPv4 address and a trusted LAN. Keep TCP port 8443 available for the portal. Allow access only from your trusted network. Keep the portal and SMB off the public internet.
+- Use a stable private IPv4 address and a trusted LAN. Keep TCP port 8443 available for the portal. Allow access to it only from your trusted network. Never forward port 8443 or SMB on your router. Use **Hostnames & DNS** to open the dashboard to the internet.
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.7.6.20261227.132724`.
+Choose **one** download method. Both use the same signed build, `1.7.7.20261227.140449`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -74,7 +82,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.7.20261227.140449 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -84,7 +92,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.7.20261227.140449/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.7.20261227.140449/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
