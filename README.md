@@ -1,16 +1,29 @@
-# NodeDa Server 1.5.2
+# NodeDa Server 1.6
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.2.20261226.202038/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.2.20261226.202038/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.5.2.20261226.202038)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.6.20261227.105516/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.6.20261227.105516/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.6.20261227.105516)
 
 ## Applications
 
-Open **Applications → Catalog** in the administrator launcher. Choose **Install** and confirm with your Ubuntu password. Excalidraw, BentoPDF and IT Tools run as separate local HTTPS sites on ports 9461, 9462 and 9463 respectively. Reserve those ports on your trusted LAN. Keep them off the internet.
+Open **Applications → Catalog** in the administrator launcher. Filter by category or search, choose **Install** and confirm with your Ubuntu password. Only selected apps download. The waffle menu includes installed apps, even when stopped. Select a running shortcut to get its private link, or a stopped shortcut to start it.
 
-**Installed → Open** shows the app password and certificate fingerprint after you authenticate over HTTPS. Check that fingerprint before trusting the certificate. App passwords are shared per app, separate from Ubuntu accounts. Removing and reinstalling rotates the password. Save files locally before stopping or updating an app.
+| Category | Apps |
+| --- | --- |
+| Network | Uptime Kuma, OpenSpeedTest, Dashy |
+| Finance | Actual Budget |
+| Files | PairDrop, OpenFile |
+| Design | Excalidraw, draw.io, Mini QR, Mermaid Live |
+| Media | Mazanoke, Feishin (requires an existing compatible music server) |
+| Documents | BentoPDF, Markdown Viewer |
+| Development | IT Tools, Swagger UI, drawDB |
+| Utilities | OmniTools |
 
-The server downloads third-party images from Docker Hub on demand. Podman mounts the browser assets read-only and runs nginx without access to storage shares. These downloads are separate from signed NodeDa updates. Review each publisher’s terms and privacy practices before using online features. **Update** refreshes an app manually. **Stop** disables startup. **Remove** leaves cached images and browser data intact.
+Only installed apps use their listed LAN HTTPS ports within 9461–9478. Keep them off the internet. **Open** shows the app password and certificate fingerprint after you authenticate over HTTPS. Verify that fingerprint before trusting the certificate. This shared app password is separate from Ubuntu. Removal and reinstallation rotate it. Some browser features require a trusted certificate.
+
+Uptime Kuma, Actual Budget and PairDrop run third-party services that can connect to the network. Complete any first-use setup before sharing access. Back up Uptime Kuma and Actual Budget data under `/var/lib/nodeda-apps/<id>/data` with the app stopped before updates. Removal keeps that data. Other apps serve browser files, so save work locally before stopping them. Apps have no server shares mounted by default.
+
+Podman downloads publisher images from Docker Hub or GitHub Container Registry on demand. These third-party downloads are separate from signed NodeDa updates. Review each publisher’s terms and privacy practices before using online features. **Update** refreshes the catalog image, which can be pinned to a compatible release. **Stop** disables automatic startup. **Remove** leaves cached images and browser data intact.
 
 ## Before you start
 
@@ -20,7 +33,7 @@ The server downloads third-party images from Docker Hub on demand. Podman mounts
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.5.2.20261226.202038`.
+Choose **one** download method. Both use the same signed build, `1.6.20261227.105516`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -34,7 +47,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.2.20261226.202038 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.6.20261227.105516 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -44,7 +57,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.2.20261226.202038/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.2.20261226.202038/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.6.20261227.105516/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.6.20261227.105516/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
