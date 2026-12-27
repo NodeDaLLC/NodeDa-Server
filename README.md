@@ -1,8 +1,19 @@
-# NodeDa Server 1.7.3
+# NodeDa Server 1.7.4
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.3.20261227.113546/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.3.20261227.113546/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.3.20261227.113546)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.4.20261227.131005)
+
+## Internet access for apps and Nextcloud
+
+Internet access starts off. In **Settings → Hostnames & DNS**, verify one main hostname with a public IPv4 A record. Enable dynamic DNS on that name to follow address changes. Leave the existing DDNS timer in charge if one is already configured.
+
+1. Install an app or enable Nextcloud. Under **Internet access**, choose the service, the main hostname and a unique public name such as `files.example.org`.
+2. Add the displayed ownership TXT and a DNS-only CNAME pointing directly to the main hostname. You can use another domain. At the zone root use a provider with flattening or ALIAS support. A matching IPv4 answer alone cannot prove that a flattened record will follow future changes. Keep both records. For same-zone Cloudflare names you can create them from the portal.
+3. Forward WAN TCP 443 to this server’s LAN TCP 10443 and allow that destination through the firewall. Keep management and application ports private. You need a reachable public IPv4 address without carrier-grade NAT or competing HTTPS forwarding. Disable DNS proxying and remove conflicting AAAA records.
+4. Choose **Verify now**, then **Enable internet access**. The server downloads Caddy on first use and requests HTTPS certificates automatically. Test the public name from another network after issuance. The gateway status alone cannot confirm outside reachability.
+
+Internet app visits require Ubuntu credentials even for LAN guest tools. Administrator-only apps retain that restriction. Nextcloud keeps its Ubuntu sign-in. Use **Turn off access** to stop serving an address. Disconnect and remove the provider records when retiring it. DNS checks run about every 15 minutes. After a service restart, use **Verify now** to refresh its connection immediately.
 
 ## Intranet
 
@@ -49,7 +60,7 @@ Podman downloads publisher images from Docker Hub or GitHub Container Registry o
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.7.3.20261227.113546`.
+Choose **one** download method. Both use the same signed build, `1.7.4.20261227.131005`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -63,7 +74,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.3.20261227.113546 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -73,7 +84,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.3.20261227.113546/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.3.20261227.113546/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
