@@ -1,8 +1,8 @@
-# NodeDa Server 1.4.1
+# NodeDa Server 1.5
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.4.1.20261223.163853)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.20261226.195524/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.20261226.195524/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.5.20261226.195524)
 
 ## Before you start
 
@@ -12,7 +12,7 @@ Install NodeDa Server **on a running Ubuntu server** to manage storage, shared f
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.4.1.20261223.163853`.
+Choose **one** download method. Both use the same signed build, `1.5.20261226.195524`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -26,7 +26,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.20261226.195524 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -36,7 +36,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.4.1.20261223.163853/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.20261226.195524/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.5.20261226.195524/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
@@ -99,6 +99,16 @@ Open **Settings → Accessibility** to choose an appearance, adjust text size up
 Open **Settings → Software Updates** to check for updates or turn automatic NodeDa Server updates off. They start enabled and run at **3:30 AM server time**. Updates verify the publisher's signature before installation. The portal may briefly restart.
 
 Ubuntu package updates are separate. Changing Ubuntu releases is handled through Ubuntu. If the system Python version changes, rerun the verified installer to select the matching runtime.
+
+## Nextcloud setup
+
+**Settings → Software Updates → Feature setup** shows the installation and checks for Nextcloud. NodeDa installs Podman, downloads the official Nextcloud 33 Apache image and adds the SMB client. Allow outbound access to Docker Hub and Debian package mirrors. NodeDa runs a dedicated instance on the private LAN address over HTTPS on port 9443. Leave this port closed to the Internet. If setup fails, correct the issue shown and use **Retry setup**. An existing independent Nextcloud installation stays separate.
+
+1. Click **Choose shares** and select the folders to link. You can skip this and use **Settings → Storage → Shares** later. Existing permissions and previous selections are retained. New shares start unlinked.
+2. Review the selection and confirm with your Ubuntu administrator password. The server checks for changes every minute. Offline shares reconnect when the pool comes back.
+3. Open **Files → Open Nextcloud**. Compare the browser certificate with the SHA-256 fingerprint in **Connection details** on the trusted portal. Sign in with your Ubuntu account. Manage accounts through Ubuntu or **Settings → Users & Groups**. Sign out of both web sessions on shared devices.
+
+Only selected shares use the pool. Nextcloud reads and writes the originals using encrypted SMB 3.1.1 with the signed-in user's permissions. Unlinking removes the connection and keeps the files. Deleting a file affects the original. Session credentials require an interactive login, so unattended access to these shares is limited. Nextcloud's own files, configuration and SQLite database live under `/var/lib/nodeda-cloud` on the system disk. Back up this directory consistently as well as your pools before upgrades.
 
 ## Existing servers
 
