@@ -1,19 +1,19 @@
-# NodeDa Server 1.7.4
+# NodeDa Server 1.7.6
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.4.20261227.131005)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.7.6.20261227.132724)
 
 ## Internet access for apps and Nextcloud
 
-Internet access starts off. In **Settings → Hostnames & DNS**, verify one main hostname with a public IPv4 A record. Enable dynamic DNS on that name to follow address changes. Leave the existing DDNS timer in charge if one is already configured.
+Internet access starts off. In **Settings → Hostnames & DNS**, add and verify one domain with a public IPv4 A record. Enable dynamic DNS on that name to follow address changes. Leave the existing DDNS timer in charge if one is already configured.
 
-1. Install an app or enable Nextcloud. Under **Internet access**, choose the service, the main hostname and a unique public name such as `files.example.org`.
-2. Add the displayed ownership TXT and a DNS-only CNAME pointing directly to the main hostname. You can use another domain. At the zone root use a provider with flattening or ALIAS support. A matching IPv4 answer alone cannot prove that a flattened record will follow future changes. Keep both records. For same-zone Cloudflare names you can create them from the portal.
-3. Forward WAN TCP 443 to this server’s LAN TCP 10443 and allow that destination through the firewall. Keep management and application ports private. You need a reachable public IPv4 address without carrier-grade NAT or competing HTTPS forwarding. Disable DNS proxying and remove conflicting AAAA records.
-4. Choose **Verify now**, then **Enable internet access**. The server downloads Caddy on first use and requests HTTPS certificates automatically. Test the public name from another network after issuance. The gateway status alone cannot confirm outside reachability.
+1. Install an app or enable Nextcloud. Under **App addresses**, choose the app and a unique public name such as `files.example.org`. It points to your verified domain.
+2. Add the displayed ownership TXT and a DNS-only CNAME pointing directly to that domain. You can use another domain. At the zone root use a provider with flattening or ALIAS support. A matching IPv4 answer alone cannot prove that a flattened record will follow future changes. Keep both records. For same-zone Cloudflare names you can create them from the portal.
+3. Under **Port forwarding**, choose how each app reaches your router. **Set up my router automatically** uses UPnP to forward WAN TCP 443 to this server’s LAN TCP 10443, renews that rule every 15 minutes and removes it when the last app using it is turned off. It never replaces another device’s rule. Choose **I’ll set up my router myself** to add the displayed rule by hand. All apps share this one rule. The gateway sends each address to the right app port. If Ubuntu’s firewall is active, turning on an app also allows TCP 10443. Keep management and application ports private. You need a reachable public IPv4 address without carrier-grade NAT or competing HTTPS forwarding. Disable DNS proxying and remove conflicting AAAA records.
+4. Choose **Check DNS**, then **Turn on internet access**. The server downloads Caddy on first use and requests HTTPS certificates automatically. Test the public name from another network after issuance. The gateway status alone cannot confirm outside reachability.
 
-Internet app visits require Ubuntu credentials even for LAN guest tools. Administrator-only apps retain that restriction. Nextcloud keeps its Ubuntu sign-in. Use **Turn off access** to stop serving an address. Disconnect and remove the provider records when retiring it. DNS checks run about every 15 minutes. After a service restart, use **Verify now** to refresh its connection immediately.
+Internet app visits require Ubuntu credentials even for LAN guest tools. Administrator-only apps retain that restriction. Nextcloud keeps its Ubuntu sign-in. Use **Turn off internet access** to stop serving an address. Choose **Remove** and delete the provider records when retiring it. DNS checks run about every 15 minutes. After a service restart, use **Check DNS** to refresh its connection immediately.
 
 ## Intranet
 
@@ -60,7 +60,7 @@ Podman downloads publisher images from Docker Hub or GitHub Container Registry o
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.7.4.20261227.131005`.
+Choose **one** download method. Both use the same signed build, `1.7.6.20261227.132724`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -74,7 +74,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -84,7 +84,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.4.20261227.131005/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.7.6.20261227.132724/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
@@ -118,15 +118,15 @@ If verification fails, stop and download both files again from the same release.
 
 Open **Settings → Hostnames & DNS** as an administrator. You can rename Ubuntu and add multiple custom DNS names. Keep the LAN IP available when renaming. Each change requires your Ubuntu password.
 
-1. Choose **Add hostname** and enter the full name you control. Select **Cloudflare**, **DuckDNS** or **Other DNS provider**.
+1. Choose **Add domain** and enter the full name you control. Select **Cloudflare**, **DuckDNS** or **Other DNS provider**.
 2. For Cloudflare, enter the zone and a separate API token for that connection. Limit its permissions to Zone Read and DNS Edit for the selected zone. You can also use a Global API key with the account email. Credentials stay in root-only storage on your server. Only use a trusted connection for setup.
 3. Add the exact TXT record shown by the portal. Cloudflare users can choose **Create TXT in Cloudflare**. Other providers can publish the record from their DNS dashboard.
-4. Choose **Verify now** after the record propagates. Keep the TXT record in place. Only verified custom names can access the portal. NodeDa rechecks public DNS every 15 minutes. A missing proof disables the name. During lookup failures a previous verification expires within 24 hours.
+4. Choose **Check DNS** after the record propagates. Keep the TXT record in place. Only verified custom names can access the portal. NodeDa rechecks public DNS every 15 minutes. A missing proof disables the name. During lookup failures a previous verification expires within 24 hours.
 5. Optional dynamic DNS uses ipify to check the public IPv4 address and updates a DNS-only A record through Cloudflare or DuckDNS. Updating an existing Cloudflare record requires explicit opt-in. For other providers, configure A, AAAA or CNAME records in their dashboard.
 
 Existing installations with a supported Cloudflare DDNS timer retain that timer and token. NodeDa verifies the existing name against its authenticated zone and public A record. Additional names require TXT verification. The installed credential is available only for its existing zone.
 
-DNS records are public. Keep private server addresses in local DNS and use a VPN for remote access. DNS setup does not open ports or create a tunnel. If the local certificate changes, compare its fingerprint using a trusted connection. Disconnecting removes the local connection and credential. Remove any unwanted provider records separately.
+DNS records are public. Keep private server addresses in local DNS and use a VPN for remote access. Adding a domain does not open ports or create a tunnel. If the local certificate changes, compare its fingerprint using a trusted connection. Removing a domain deletes the local connection and credential. Remove any unwanted provider records separately.
 
 ## About and licensing
 
