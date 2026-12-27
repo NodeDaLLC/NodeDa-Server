@@ -104,6 +104,8 @@ Open **Settings → Accessibility** to choose an appearance, adjust text size up
 
 ## Software updates
 
+**Upgrading from public 1.5 or 1.5.1** — If the portal offers an older release or reports that you are current, back up your server and run the latest public installer once using either download method and the [verification steps](#verify-and-install) above. Run it on the existing Ubuntu installation. Version 1.5.2 checks release numbers even when results arrive out of order. Servers enrolled for encrypted updates should continue using their own Software Updates page.
+
 Open **Settings → Software Updates** to check for updates or turn automatic NodeDa Server updates off. They start enabled and run at **3:30 AM server time**. Updates verify the publisher's signature before installation. The portal may briefly restart.
 
 Ubuntu package updates are separate. Changing Ubuntu releases is handled through Ubuntu. If the system Python version changes, rerun the verified installer to select the matching runtime.
