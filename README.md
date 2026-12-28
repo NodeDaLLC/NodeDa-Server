@@ -1,8 +1,8 @@
-# NodeDa Server 1.8.11
+# NodeDa Server 1.8.12
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.11.20261227.191330/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.11.20261227.191330/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.8.11.20261227.191330)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.12.20261228.134849/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.12.20261228.134849/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.8.12.20261228.134849)
 
 ## Users
 
@@ -11,6 +11,12 @@ Open **Settings → Users** over HTTPS. Under **My account**, you can update you
 Administrators also see **All users**. Select **Add User** to create an Ubuntu login, or select an existing user to manage their name, email, password and access. Administrator privileges follow Ubuntu’s sudo group. The directory covers local login accounts, excluding root and system services.
 
 Ubuntu account sync runs on startup and about once a minute. **Sync users now** in **Settings → Users** refreshes the directory immediately. Local login accounts appear even before first sign-in. Locked and disabled accounts stay visible to administrators. Contact your administrator to restore access. Removed logins become inactive and existing VPN devices remain assigned for administrator review. Revoke issued VPN profiles separately. Sync does not copy passwords, create VPN profiles or grant file permissions.
+
+## Nextcloud Contacts
+
+Open **Nextcloud → Contacts → Accounts** to see active internal Nextcloud users. Ubuntu administrators can open **Internal directory** in Nextcloud to remove or restore a listing. Removing a listing leaves the Ubuntu account, sign-in and personal contacts intact. The directory excludes example.com email addresses. The update removes unchanged default example cards.
+
+Contacts installs with Nextcloud. Use **Settings → Nextcloud** to control the web app and **Settings → Users → App access** for individual access. Personal address books remain editable.
 
 ## Nextcloud Calendar
 
@@ -86,7 +92,7 @@ Podman downloads publisher images from Docker Hub or GitHub Container Registry o
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.8.11.20261227.191330`.
+Choose **one** download method. Both use the same signed build, `1.8.12.20261228.134849`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -100,7 +106,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.11.20261227.191330 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.12.20261228.134849 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -110,7 +116,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.11.20261227.191330/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.11.20261227.191330/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.12.20261228.134849/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.12.20261228.134849/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
