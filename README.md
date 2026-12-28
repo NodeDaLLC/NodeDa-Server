@@ -1,8 +1,8 @@
-# NodeDa Server 1.8.9
+# NodeDa Server 1.8.10
 
 Install NodeDa Server **on a running Ubuntu server** to manage storage, shared folders, accounts, network devices and software updates through a web portal. The installer is free to download and runs on your own hardware. You don't need a NodeDa or GitHub account.
 
-[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.9.20261227.184412/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.9.20261227.184412/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.8.9.20261227.184412)
+[Download installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.10.20261227.185821/NodeDa-Server.pyz) · [Download signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.10.20261227.185821/NodeDa-Server.pyz.sig) · [Release notes](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.8.10.20261227.185821)
 
 ## Users
 
@@ -37,7 +37,7 @@ Internet app visits require Ubuntu credentials even for LAN guest tools. Adminis
 
 ## Intranet
 
-Administrators can open **Settings → Intranet** to build a team start page using text, images, announcements, buttons, lists and dividers. Choose a color, reorder blocks and preview the result. **Save draft** keeps edits private to administrators. **Publish** replaces the published version. Turn on **Use intranet as the start page** to show it to all signed-in users. Changes to the page are server-wide.
+Administrators can open **Settings → Intranet** to build a team start page using text, images, announcements, buttons, lists and dividers. Choose a color, reorder blocks and preview the result. **Save draft** keeps edits private to administrators. **Publish** replaces the published version. Turn on **Use intranet as the start page** to show it to users with Dashboard access. Changes to the page are server-wide.
 
 The dashboard remains available from the waffle menu and at `/dashboard`. Turn the setting off to restore the dashboard as the start page without deleting either version. The editor supports up to 50 blocks and about 900 KB of page content including compressed images. Save before leaving the editor.
 
@@ -62,9 +62,9 @@ Open **App Library → Catalog** in the administrator launcher. Filter by catego
 
 ### App URLs and sign-in
 
-**Settings → App URLs** lets administrators customize the path and Ubuntu sign-in requirement for each installed app. Paths are unique across the server. Use the displayed link on your trusted network. Signing in through the portal opens a protected app without an additional gateway password. Some third-party apps also have their own accounts.
+**Settings → App URLs** lets administrators customize the path for each installed app. Paths are unique across the server. Use the displayed link on your trusted network. Signing in through the portal opens a protected app without an additional gateway password. Some third-party apps also have their own accounts.
 
-**Access changes in 1.7.2** apply to existing installations. Standalone browser utilities now open to anyone on the trusted network by default. Enable **Require Ubuntu sign-in** to restrict a utility to signed-in users. Uptime Kuma, Actual Budget, PairDrop, Dashy and Feishin require an administrator session. Existing app gateway passwords are retired. Never forward the portal’s or apps’ local ports. Use **Hostnames & DNS** for internet access.
+**Access changes in 1.8.10** apply to existing installations. Ubuntu sign-in is required for all apps. Administrators grant access under **Settings → Users → App access**. Uptime Kuma, Actual Budget, PairDrop, Dashy and Feishin remain administrator-only. Photos, Activity, Comments and Talk apply to every Nextcloud user when enabled. Never forward the portal’s or apps’ local ports. Use **Hostnames & DNS** for internet access.
 
 Tap OpenSpeedTest in Apps or App Library to open it directly in the current tab. OpenSpeedTest runs at `/openspeedtest` on the portal connection, with no extra LAN port. Other app paths redirect to the same hostname on their dedicated HTTPS ports for isolation. Check their certificate fingerprints in App URLs. Use a hostname that reaches the server directly. App settings persist across reinstallations. Restarting a service closes live connections.
 
@@ -80,7 +80,7 @@ Podman downloads publisher images from Docker Hub or GitHub Container Registry o
 - Both methods need internet access for Ubuntu packages. The signed installer installs Python if missing and uses APT to install the portal, file sharing, storage, networking and image processing dependencies. It selects compiled modules for the system Python (3.12–3.15).
 - Back up your server first. Setup installs system packages, creates local service accounts, configures Samba and starts background services. It can interrupt existing file sharing. If you already manage Samba, review the [existing server notes](#existing-servers) first.
 
-Choose **one** download method. Both use the same signed build, `1.8.9.20261227.184412`.
+Choose **one** download method. Both use the same signed build, `1.8.10.20261227.185821`.
 
 ## Option 1 — Install over SSH from GitHub
 
@@ -94,7 +94,7 @@ At the **Ubuntu prompt**, download the installer and signature into a private te
 
 ```sh
 sudo apt-get update && sudo apt-get install -y curl openssl ca-certificates &&
-base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.9.20261227.184412 &&
+base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.10.20261227.185821 &&
 work=$(mktemp -d) && cd "$work" &&
 curl -fL "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz &&
 curl -fL "$base/NodeDa-Server.pyz.sig" -o NodeDa-Server.pyz.sig
@@ -104,7 +104,7 @@ After both downloads finish, [verify and install](#verify-and-install) in the sa
 
 ## Option 2 — Download and install directly
 
-Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.9.20261227.184412/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.9.20261227.184412/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
+Download the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.10.20261227.185821/NodeDa-Server.pyz) and its [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.10.20261227.185821/NodeDa-Server.pyz.sig). Keep both filenames unchanged. If you download on another computer, transfer both files to the Ubuntu server using a USB drive or a file transfer tool.
 
 Open a terminal **on the Ubuntu server** in the folder containing both files. For example, if you saved them in Downloads, run `cd ~/Downloads`. SSH is optional for this method.
 
@@ -175,7 +175,7 @@ Ubuntu package updates are separate. Changing Ubuntu releases is handled through
 New installations start with **Files**. The first administrator can keep Files or set up Nextcloud from the dashboard. Existing 1.5 installations retain their Nextcloud configuration. The launcher shows one file app at a time.
 
 1. Open **Settings → Nextcloud** and select **Enable Nextcloud**. Choose a free local HTTPS port (9443 by default). Keep this port closed to the Internet.
-2. Select the shares you want to link and confirm with your Ubuntu administrator password. You can leave all shares unlinked. In **Settings → Storage → Shares**, choose **Access** on a share to block users or grant read-only or read and write access. The same permissions apply in Files, SMB and linked Nextcloud folders. New accounts start blocked. Ubuntu administrators can turn supported installed features on or off for everyone in **Settings → Nextcloud**. Each change requires the administrator’s Ubuntu password.
+2. Select the shares you want to link and confirm with your Ubuntu administrator password. You can leave all shares unlinked. In **Settings → Storage → Shares**, choose **Access** on a share to block users or grant read-only or read and write access. The same permissions apply in Files, SMB and linked Nextcloud folders. New accounts start blocked. In **Settings → Users**, select a standard user and choose **App access**. Both new and existing standard users start with no apps. Previously anonymous utilities now require sign-in. Grant Files and Nextcloud separately from SMB permissions. Server-wide Nextcloud features apply to everyone with Nextcloud access. Ubuntu administrators can turn supported installed features on or off for everyone in **Settings → Nextcloud**. Each change requires the administrator’s Ubuntu password.
 3. Follow setup progress in Settings. NodeDa uses Podman to download the official Nextcloud 33 image and add SMB tools. Allow outbound access to Docker Hub and Debian package mirrors. If installation fails, resolve the issue shown and select **Retry setup**.
 4. Open **Nextcloud** from the launcher and compare the certificate fingerprint with the trusted portal before signing in. Use your Ubuntu account and manage users in **Settings → Users & Groups**. Sign out of both sessions on shared devices.
 
