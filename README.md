@@ -1,4 +1,4 @@
-# NodeDa Server 1.8.14
+# NodeDa Server 1.9
 
 On a running **Ubuntu 24.04 or newer** server, open Terminal or connect with `ssh username@server-ip`. Use an Ubuntu account with a password and `sudo` access.
 
@@ -13,7 +13,7 @@ Paste this entire block into the **Ubuntu terminal**. It downloads the installer
   set -e
   sudo apt-get update
   sudo apt-get install -y curl openssl ca-certificates
-  base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.14.20270101.143107
+  base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.20270101.145012
   work=$(mktemp -d)
   cd "$work"
   curl -fsSL --proto '=https' "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz
@@ -38,7 +38,7 @@ Keep port `8443` and SMB private. Use **Settings → Hostnames & DNS** for remot
 <details>
 <summary>Download and install manually</summary>
 
-Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.14.20270101.143107/NodeDa-Server.pyz) and [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.8.14.20270101.143107/NodeDa-Server.pyz.sig) in the same folder on Ubuntu. Open Terminal in that folder and run the following block. Both methods need internet access for Ubuntu packages.
+Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.20270101.145012/NodeDa-Server.pyz) and [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.20270101.145012/NodeDa-Server.pyz.sig) in the same folder on Ubuntu. Open Terminal in that folder and run the following block. Both methods need internet access for Ubuntu packages.
 
 ```sh
 (
@@ -72,9 +72,10 @@ Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/downloa
 
 - **Settings → Users** grants app access. Set share permissions separately under **Settings → Storage → Shares**.
 - **Settings → Nextcloud** links selected shares and manages Calendar and Contacts. Linked folders use the original files. Back up your pools and `/var/lib/nodeda-cloud`.
+- **Settings → Nextcloud → Mail** installs the Mail app. Grant access under **Settings → Users**. Add each mailbox in Nextcloud Mail. For iCloud, use an [Apple app-specific password](https://support.apple.com/en-us/102525). Match the Calendar organizer email to the connected mailbox for invitations.
 - **App Library → Nextcloud Talk** installs calling. Choose **Guest meeting** in Nextcloud and send the link and password separately. Turn off guest access after the call.
 - **Settings → Software Updates** manages automatic updates, enabled by default. Enrolled servers should stay on their existing update channel.
 
 </details>
 
-[Release notes and downloads](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.8.14.20270101.143107) · Build `1.8.14.20270101.143107`
+[Release notes and downloads](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.9.20270101.145012) · Build `1.9.20270101.145012`
