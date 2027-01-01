@@ -1,4 +1,4 @@
-# NodeDa Server 1.9.1
+# NodeDa Server 1.9.2
 
 On a running **Ubuntu 24.04 or newer** server, open Terminal or connect with `ssh username@server-ip`. Use an Ubuntu account with a password and `sudo` access.
 
@@ -13,7 +13,7 @@ Paste this entire block into the **Ubuntu terminal**. It downloads the installer
   set -e
   sudo apt-get update
   sudo apt-get install -y curl openssl ca-certificates
-  base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.1.20270101.150456
+  base=https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.2.20270101.171600
   work=$(mktemp -d)
   cd "$work"
   curl -fsSL --proto '=https' "$base/NodeDa-Server.pyz" -o NodeDa-Server.pyz
@@ -38,7 +38,7 @@ Keep port `8443` and SMB private. Use **Settings → Hostnames & DNS** for remot
 <details>
 <summary>Download and install manually</summary>
 
-Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.1.20270101.150456/NodeDa-Server.pyz) and [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.1.20270101.150456/NodeDa-Server.pyz.sig) in the same folder on Ubuntu. Open Terminal in that folder and run the following block. Both methods need internet access for Ubuntu packages.
+Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.2.20270101.171600/NodeDa-Server.pyz) and [signature](https://github.com/NodeDaLLC/NodeDa-Server/releases/download/public-v1.9.2.20270101.171600/NodeDa-Server.pyz.sig) in the same folder on Ubuntu. Open Terminal in that folder and run the following block. Both methods need internet access for Ubuntu packages.
 
 ```sh
 (
@@ -78,4 +78,4 @@ Save the [installer](https://github.com/NodeDaLLC/NodeDa-Server/releases/downloa
 
 </details>
 
-[Release notes and downloads](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.9.1.20270101.150456) · Build `1.9.1.20270101.150456`
+[Release notes and downloads](https://github.com/NodeDaLLC/NodeDa-Server/releases/tag/public-v1.9.2.20270101.171600) · Build `1.9.2.20270101.171600`
